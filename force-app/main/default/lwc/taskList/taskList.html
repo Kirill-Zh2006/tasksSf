@@ -1,0 +1,45 @@
+<template>
+    <div class="slds-card slds-p-around_medium">
+        <h2 class="slds-text-heading_medium slds-m-bottom_small">Task List</h2>
+
+        <template if:true={errorMessage}>
+            <div class="slds-text-color_error slds-m-bottom_small">{errorMessage}</div>
+        </template>
+
+        <template if:true={hasTasks}>
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col">Subject</th>
+                        <th scope="col">Due Date</th>
+                        <th scope="col">Done</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={tasks} for:item="task">
+                        <tr key={task.Id}>
+                            <td>{task.Subject__c}</td>
+                            <td>{task.DueDate__c}</td>
+                            <td>{task.Done__c}</td>
+                            <td>
+                                <button
+                                    class="slds-button slds-button_neutral"
+                                    data-id={task.Id}
+                                    onclick={handleMarkDone}
+                                    disabled={task.Done__c}
+                                >
+                                    Выполнено
+                                </button>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+
+        <template if:false={hasTasks}>
+            <p>No tasks yet.</p>
+        </template>
+    </div>
+</template>
